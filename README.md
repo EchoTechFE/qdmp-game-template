@@ -17,7 +17,7 @@ qdmp game verify ./lantern
 | pixi | Furina game | 精灵、图集、跑酷、弹幕 | 萤火护送的 PixiJS 7.4.3 CanvasRenderer，需离屏画布 |
 | cocos-node | Furina game | 节点层级、事件、切轨 | 轨道调度使用 Creator 3.8.8 cc.Node 和 2D 适配器，未启动 Director 和完整场景 |
 
-旧 Android 16 实测使用 EMP 身份。四套模板均须独立验收 EMG。新工程、微信端、iOS 和 variants 扩展玩法须各自验收。不得将此内部集合当作七类正式发布版。
+2026-12-28 在 Android 16、千岛 6.74.0、SDK 10063 上，测试者确认云下小伞、萤火护送、轨道调度的 EMG 原样例画面和操作正常。穿越光门 EMG 原样例未能创建 WebGL 上下文。新版需在真机分别核实主画布或离屏 WebGL 绘制结果。新工程、微信端、iOS 和 variants 扩展玩法须各自验收。不得将此内部集合当作七类正式发布版。
 
 ## 源码约定
 
