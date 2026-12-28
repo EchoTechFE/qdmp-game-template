@@ -1,13 +1,18 @@
 // Real Creator nodes and event dispatch. Canvas 2D replaces the engine's native graphics backend.
 const {RailRound,readLevel}=require('./rules.js')
 module.exports=function rails(v){
-  const engine=require('./engine.js')()
+  const createEngine=require('./engine.js')
+  if(typeof createEngine!=='function')throw Error('CC 核心模块未导出工厂函数')
+  const engine=createEngine()
   const {cc}=engine
   v.onDispose(engine.dispose)
+  if(typeof cc?.Node!=='function')throw Error('CC 节点模块未就绪')
+  if(typeof readLevel!=='function'||typeof RailRound!=='function')throw Error('关卡模块未就绪')
   const root=new cc.Node('Rail'),car=new cc.Node('Train'),junction=new cc.Node('Junction')
   root.addChild(car);root.addChild(junction)
   const settings=v.options.gameplay
   const level=readLevel({...require('./level.js'),trains:settings.trains,seconds:settings.timed?v.options.seconds:0})
+  if(typeof v.canvas?.getContext!=='function')throw Error('页面画布缺少 getContext')
   const ctx=v.canvas.getContext('2d')
   if(!ctx||cc.ENGINE_VERSION!=='3.8.8')throw Error('Creator 节点或 2D 画布不可用')
   v.label='Cocos '+cc.ENGINE_VERSION+' · Node + 2D'
