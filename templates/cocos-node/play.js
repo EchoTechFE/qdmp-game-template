@@ -27,7 +27,7 @@ module.exports=function rails(v){
     reset(){round=new RailRound(level)},
     press(){if(round.waiting||round.elapsed>0)root.emit('switch-track')},
     update(dt){
-      round.advance(dt)
+      round.advance(settings.timed?Math.max(0,v.time-round.elapsed):dt)
       if(round.phase!=='go')v.finish(round.count,round.phase==='won'?'全部到站':round.phase==='timeout'?'时间到':'进错站台')
     },
     draw(){

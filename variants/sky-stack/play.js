@@ -11,7 +11,7 @@ module.exports=async function stack(v){
   function reset(){game=tower(rules,seconds)}
   function finish(){if(game.result)v.finish(game.score,game.result)}
   function press(){game.press();finish()}
-  function update(dt){game.advance(dt);finish()}
+  function update(dt){game.advance(rules.timed?Math.max(0,v.time-game.elapsed):dt);finish()}
   function draw(){
     const ratio=v.height/v.width,zoom=Math.min(.218,.17/ratio)
     const step=Math.min(.077,.065/ratio)
