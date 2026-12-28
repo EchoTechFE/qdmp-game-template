@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.2.0-internal.2",
+  "version": "0.3.0-internal.1",
   "templates": {
     "canvas2d": {
       "label": "Canvas 2D",
@@ -24,7 +24,7 @@
     },
     "webgl": {
       "label": "WebGL",
-      "host": "emp-page",
+      "host": "furina-game",
       "direction": "landscape",
       "title": "穿越光门",
       "tip": "左右拖动飞船穿过光门",
@@ -43,7 +43,7 @@
     },
     "pixi": {
       "label": "PixiJS · CanvasRenderer",
-      "host": "emp-page",
+      "host": "furina-game",
       "direction": "landscape",
       "title": "萤火护送",
       "tip": "拖动灯笼躲避飞纸",
@@ -62,7 +62,7 @@
     },
     "cocos-node": {
       "label": "Cocos 3.8.8 · Node + 2D",
-      "host": "emp-page",
+      "host": "furina-game",
       "direction": "landscape",
       "title": "轨道调度",
       "tip": "轻触发车与切轨",
@@ -77,5 +77,6 @@
       "compatibility": "creator-3.8.8-node-v2"
     }
   },
-  "kitApi": 1
+  "kitApi": 1,
+  "loader": "EMG"
 }

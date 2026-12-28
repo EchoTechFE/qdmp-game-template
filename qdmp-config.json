@@ -1,5 +1,7 @@
 {
   "appId": "",
   "name": "",
-  "loader": "EMP"
+  "loader": "EMG",
+  "devAppId": "",
+  "gamePublic": {}
 }
