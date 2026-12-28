@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "version": "0.2.0-internal.1",
+  "templates": {
+    "canvas2d": {
+      "label": "Canvas 2D",
+      "host": "furina-game",
+      "direction": "portrait",
+      "title": "云下小伞",
+      "tip": "左右拖动雨伞",
+      "seconds": 20,
+      "gameplay": {
+        "id": "rain-catch",
+        "gain": 1,
+        "penalty": 3,
+        "target": null,
+        "timed": true
+      },
+      "variants": [
+        "light-grid",
+        "tidal-run"
+      ],
+      "adapter": "canvas2d"
+    },
+    "webgl": {
+      "label": "WebGL",
+      "host": "emp-page",
+      "direction": "landscape",
+      "title": "穿越光门",
+      "tip": "左右拖动飞船穿过光门",
+      "seconds": 60,
+      "gameplay": {
+        "id": "gate-flight",
+        "gates": 8,
+        "missLimit": 3,
+        "timed": false
+      },
+      "variants": [
+        "sky-stack",
+        "canyon-race"
+      ],
+      "adapter": "webgl"
+    },
+    "pixi": {
+      "label": "PixiJS · CanvasRenderer",
+      "host": "emp-page",
+      "direction": "landscape",
+      "title": "萤火护送",
+      "tip": "拖动灯笼躲避飞纸",
+      "seconds": 60,
+      "gameplay": {
+        "id": "firefly-escort",
+        "fireflies": 8,
+        "papers": 30,
+        "timed": false
+      },
+      "variants": [
+        "river-dodge",
+        "sky-run"
+      ],
+      "adapter": "pixi"
+    },
+    "cocos-node": {
+      "label": "Cocos 3.8.8 · Node + 2D",
+      "host": "emp-page",
+      "direction": "landscape",
+      "title": "轨道调度",
+      "tip": "轻触发车与切轨",
+      "seconds": 60,
+      "gameplay": {
+        "id": "rail-switch",
+        "trains": 8,
+        "timed": false
+      },
+      "variants": [],
+      "adapter": "cocos-node"
+    }
+  },
+  "kitApi": 1
+}
