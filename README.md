@@ -1,6 +1,8 @@
 # 千岛小游戏模板
 
-内部模板仓库。采用与 qdmp-taro-template 一致的 qdmp-config.json 和 frontend/qdmp.json，保留空应用身份。游戏采用所选玩法的独立双端入口，无需普通小程序的 Go 后端或 Taro 页面。需要 qdmp-game-kit API 1 及提供 game 命令的 qdmp-cli。将三个仓库并列检出，或设置 QDMP_GAME_TEMPLATES 和 QDMP_GAME_KIT。
+**开发预览，尚未正式发布。** [小游戏 Skill](https://github.com/EchoTechFE/qdmp-game-skill) 提供选型和验收指导。本仓库仅提供模板。
+
+采用与 qdmp-taro-template 一致的 qdmp-config.json 和 frontend/qdmp.json，保留空应用身份。游戏采用所选玩法的独立双端入口，无需普通小程序的 Go 后端或 Taro 页面。需要 qdmp-game-kit API 1 及提供 game 命令的 qdmp-cli。将三个仓库并列检出，或设置 QDMP_GAME_TEMPLATES 和 QDMP_GAME_KIT。
 
 ```sh
 qdmp game doctor
@@ -17,7 +19,7 @@ qdmp game verify ./lantern
 | pixi | Furina game | 精灵、图集、跑酷、弹幕 | 萤火护送的 PixiJS 7.4.3 CanvasRenderer，需离屏画布 |
 | cocos-node | Furina game | 节点层级、事件、切轨 | 轨道调度使用 Creator 3.8.8 cc.Node 和 2D 适配器，未启动 Director 和完整场景 |
 
-2026-12-28 在 Android 16、千岛 6.74.0、SDK 10063 上，测试者确认云下小伞、萤火护送、轨道调度的 EMG 原样例画面和操作正常。穿越光门 EMG 原样例未能创建 WebGL 上下文。新版需在真机分别核实主画布或离屏 WebGL 绘制结果。新工程、微信端、iOS 和 variants 扩展玩法须各自验收。不得将此内部集合当作七类正式发布版。
+2026-12-28 在 Android 16、千岛 6.74.0、SDK 10063 上，测试者确认云下小伞、萤火护送、轨道调度的 EMG 原样例画面和操作正常。穿越光门 EMG 原样例未能创建 WebGL 上下文。R2 的两种画布均未取得 WebGL 上下文。R3 诊断包由测试者确认进入 Canvas 2D 兼容模式，WebGL 仍未通过验收。兼容模式仅用于该诊断包。复测需确认主画布或离屏 WebGL 的真实首帧、交互与恢复。新工程、微信端、iOS 和 variants 扩展玩法须各自验收。不得将此内部集合当作七类正式发布版。
 
 ## 源码约定
 
