@@ -25,3 +25,17 @@ Android 16、千岛 6.74.0、SDK 10063 的实测限于上述原样例。新工�
 - play.js 导出接收视图的场景工厂，返回 reset、update、draw，可选 press、resize、resume。退出使用 onDispose 释放资源。引擎运行时、第三方许可证、帧循环、触控和页面 Canvas 适配由 Kit 在创建工程时装配。
 - 微信和千岛共享 source/runtime。素材放在该目录并登记 resources.json 的 local。生成后使用 v.options.media 获取各端路径。首局无需网络，远程媒体与数据库记录由单独授权的发布流程维护。不要将上传凭证、应用密钥或私人数据放入模板。
 - 仅拷贝选中的玩法和适配器，避免多个引擎进入同一包。engine.js、renderer.js、graphics.js 等适配器文件由 Kit 提供。模板不能覆盖同名引擎文件。
+
+## Cocos 节点兼容与回归
+
+本版使用 `creator-3.8.8-node-v2`。生成前核对 `qdmp game doctor` 返回的 cocos.compatibility 与 catalog.json 声明相同，且包含 engineSha256。缺失时更新 Kit。保留 Kit 注入的 engine.js 和 play.js 的分阶段错误检查。仅在适配器作用域内提供方向回调，窗口变化由页面处理。宿主缺少方向 API、平台、系统或语言字段时仍要能创建节点。无需开启传感器权限。
+
+在可信 Kit 仓库运行 `npm ci` 和 `npm test`，再到本仓库执行以下命令。Kit 可与本仓库并列检出或通过 QDMP_GAME_KIT 指定。若复用 CLI 的 EMP 编译器，可将 QDMP_TEST_COMPILER 指向其 utils/compileProject.js 绝对路径。
+
+```sh
+node --test test/cocos-node.test.mjs
+```
+
+用例生成临时的两列车独立工程，在无方向监听的四种系统信息下分别执行微信和千岛编译产物，验证首帧绘制调用、暂停恢复、切错轨失败、重开并切对轨通关。测试还会移除临时副本中的方向监听，验证 inspect、build、verify 阻止使用退化版本。测试代码不进入游戏包。
+
+模板、执行库或编译器变更后须重跑。发版验收另测实际独立包，逐端记录画面、点击发车、道岔锁定前后、结算、重开和后台恢复。历史 Android 独立修复版仅确认渲染，合集的操作结果单独记录。
