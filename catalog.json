@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "version": "0.4.0-internal.1",
+  "version": "0.5.0-preview.2",
   "templates": {
     "canvas2d": {
       "label": "Canvas 2D",
@@ -9,7 +9,7 @@
       "adapter": "canvas2d"
     },
     "webgl": {
-      "label": "WebGL",
+      "label": "WebGL · 可选 2D 兼容",
       "host": "furina-game",
       "direction": "landscape",
       "adapter": "webgl"
@@ -19,13 +19,6 @@
       "host": "furina-game",
       "direction": "landscape",
       "adapter": "pixi"
-    },
-    "cocos-node": {
-      "label": "Cocos 3.8.8 · Node + 2D",
-      "host": "furina-game",
-      "direction": "landscape",
-      "adapter": "cocos-node",
-      "compatibility": "creator-3.8.8-node-v2"
     }
   },
   "kitApi": 1,
