@@ -14,7 +14,7 @@ catalog.json 使用 schema 2、Kit API 1。请配合支持 schema 2 的 qdmp-gam
 
 ## 引擎与许可
 
-本仓库只保存空架构和兼容版本。签名分发只收录 catalog.json 登记的三类空架构。暂不开放 Cocos。PixiJS 的运行时与声明由配套 Kit 提供。千岛 EMG 包需保留对应的引擎许可及第三方声明。
+本仓库只保存空架构和兼容版本。CLI 复用 Taro 模板的 Git 浅克隆流程，通过 HTTPS 拉取默认分支。新建时只提取 catalog.json、resources.json、两份空白 EMG 配置和三个 play.js。仓库内的说明、Git 元数据与测试不会进入工程。暂不开放 Cocos。PixiJS 的运行时与声明由配套 Kit 提供。千岛 EMG 包需保留对应的引擎许可及第三方声明。
 
 ## 迭代与验收
 
